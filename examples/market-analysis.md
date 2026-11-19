@@ -20,7 +20,7 @@ Your AI agent can perform a comprehensive market analysis using these Otto AI en
 
 **Prompt:** "What are crypto influencers talking about?"
 
-**Endpoint called:** `/kol-sentiment` ($0.002)
+**Endpoint called:** `/kol-sentiment` ($0.003)
 
 **Response:** Sentiment analysis from top 50 KOLs with trending tokens and alpha signals.
 
@@ -50,9 +50,9 @@ Your AI agent can perform a comprehensive market analysis using these Otto AI en
 
 ---
 
-## Total Cost: $0.010
+## Total Cost: $0.011
 
-For a comprehensive market overview, you've spent just $0.010 in x402 payments.
+For a comprehensive market overview, you've spent just $0.011 in x402 payments.
 
 ---
 
@@ -90,12 +90,5 @@ async def daily_market_check():
             {"token_symbol": "SOL"}
         )
 
-        # If bullish signals, check for trade ideas
-        if sol_alpha.sentiment == "bullish":
-            trades = await call_x402(
-                "https://x402.ottoai.services/suggest-a-trade",
-                {"focus_symbols": ["SOL"]}
-            )
-
-    return compile_report(news, sol_alpha, trades)
+    return compile_report(news, sol_alpha)
 ```

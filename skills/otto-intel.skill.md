@@ -7,7 +7,7 @@ homepage: https://docs.useotto.xyz
 
 # Otto Market Intelligence
 
-Access real-time crypto market intelligence via Otto AI's x402 API. Get news, KOL sentiment, token analysis, yield opportunities, trade suggestions, and comprehensive market briefings.
+Access real-time crypto market intelligence via Otto AI's x402 API. Get news, KOL sentiment, token analysis, yield opportunities and comprehensive market briefings.
 
 ## Payment
 
@@ -66,7 +66,7 @@ Payment is handled automatically via the x402 protocol headers.
 
 ---
 
-### 4. Token Alpha ($0.10)
+### 4. Token Alpha ($0.005)
 
 **URL:** `GET https://x402.ottoai.services/token-alpha`
 
@@ -83,7 +83,7 @@ Payment is handled automatically via the x402 protocol headers.
 
 ---
 
-### 5. Filtered News ($0.10)
+### 5. Filtered News ($0.001)
 
 **URL:** `GET https://x402.ottoai.services/filtered-news`
 
@@ -158,26 +158,7 @@ Payment is handled automatically via the x402 protocol headers.
 
 ---
 
-### 10. Trade Suggestions ($0.10)
-
-**URL:** `GET https://x402.ottoai.services/suggest-a-trade`
-
-**Use when:** User wants AI-generated trade ideas with risk management.
-
-**Parameters:**
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `risk_profile` | string | No | "conservative", "moderate", or "aggressive" |
-| `focus_symbols` | array | No | Specific tokens to analyze (e.g., ["BTC", "ETH"]) |
-| `account_size_usd` | number | No | Account size for position sizing |
-
-**Returns:** Up to 3 trade suggestions (75%+ conviction only) with TA, derivatives data, position sizing, entry/SL/TP levels, and one-click execution params.
-
-**Example prompt:** "Suggest some trades for me" or "What should I buy?"
-
----
-
-### 11. Token Security Scanner ($0.001)
+### 10. Token Security Scanner ($0.001)
 
 **URL:** `GET https://x402.ottoai.services/token-security`
 
@@ -195,41 +176,24 @@ Payment is handled automatically via the x402 protocol headers.
 
 ---
 
-### 12. Funding Rate Dashboard ($0.001)
+### 11. Funding Rate Dashboard ($0.001)
 
 **URL:** `GET https://x402.ottoai.services/funding-rates`
 
-**Use when:** User wants derivatives market intelligence — funding rates, open interest, whale positions.
+**Use when:** User wants derivatives market intelligence — funding rates, open interest, long/short ratios.
 
 **Parameters:**
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `symbol` | string | No | Token symbol for detailed view (omit for market overview with arb opportunities) |
 
-**Returns:** With symbol: cross-exchange funding rates, OI breakdown, long/short ratios, whale positions. Without symbol: arbitrage opportunities, liquidation summary, fear/greed index, top whale positions.
+**Returns:** With symbol: cross-exchange funding rates, OI breakdown and long/short ratios. Without symbol: arbitrage opportunities and the fear/greed index.
 
 **Example prompt:** "What are BTC funding rates?" or "Show me derivatives overview"
 
 ---
 
-### 13. DeFi Protocol Analytics ($0.001)
-
-**URL:** `GET https://x402.ottoai.services/defi-analytics`
-
-**Use when:** User wants DeFi protocol TVL data, trends, or chain comparisons.
-
-**Parameters:**
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `protocol` | string | No | Protocol slug for detailed view (e.g., "aave", "lido"). Omit for DeFi overview |
-
-**Returns:** With protocol: TVL, chain breakdown, 7d/30d changes, category. Without protocol: top 20 by TVL, gainers/losers, chain comparison.
-
-**Example prompt:** "How is Aave doing?" or "Show me DeFi TVL rankings"
-
----
-
-### 14. TradFi Market Data ($0.01)
+### 12. TradFi Market Data ($0.003)
 
 **URL:** `GET https://x402.ottoai.services/tradfi-data`
 
@@ -254,10 +218,8 @@ Payment is handled automatically via the x402 protocol headers.
 | `/twitter-summary` | $0.001 | Twitter pulse check |
 | `/token-details` | $0.001 | Basic token info |
 | `/yield-alpha` | $0.002 | DeFi yields |
-| `/suggest-a-trade` | $0.10 | AI trade ideas |
-| `/token-security` | $0.001 | Contract security audit |
+| `/token-security` | $0.001 | Contract security check |
 | `/funding-rates` | $0.001 | Derivatives dashboard |
-| `/defi-analytics` | $0.001 | DeFi TVL & trends |
 | `/tradfi-data` | $0.003 | TradFi macro data |
 | `/filtered-news` | $0.001 | Topic-specific news |
 | `/token-alpha` | $0.005 | Premium token intel |

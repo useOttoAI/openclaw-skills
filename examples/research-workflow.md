@@ -10,7 +10,7 @@ Your AI agent can research crypto projects and protocols.
 
 **Prompt:** "Explain how Hyperliquid's HIP-1 works"
 
-**Endpoint called:** `/llm-research` ($0.30)
+**Endpoint called:** `/llm-research` ($0.10)
 
 **Response:** Detailed explanation of the Hyperliquid Improvement Proposal covering:
 - What HIP-1 enables
@@ -23,7 +23,7 @@ Your AI agent can research crypto projects and protocols.
 
 **Prompt:** "Compare Aave vs Morpho for lending"
 
-**Endpoint called:** `/llm-research` ($0.30)
+**Endpoint called:** `/llm-research` ($0.10)
 
 **Response:** Side-by-side comparison covering:
 - Interest rate models
@@ -45,7 +45,7 @@ Your AI agent can research crypto projects and protocols.
 }
 ```
 
-**Endpoint called:** `/llm-research` ($0.30)
+**Endpoint called:** `/llm-research` ($0.10)
 
 **Response:** Technical analysis identifying:
 - Chart patterns (head & shoulders, triangles, etc.)
@@ -66,7 +66,7 @@ Your AI agent can research crypto projects and protocols.
 }
 ```
 
-**Endpoint called:** `/llm-research` ($0.30)
+**Endpoint called:** `/llm-research` ($0.10)
 
 **Response:** Condensed summary with key takeaways.
 
@@ -119,9 +119,9 @@ async def deep_dive_token(symbol: str):
 
 | Task | Cost |
 |------|------|
-| Single question | $0.30 |
-| Image analysis | $0.30 |
-| Webpage summary | $0.30 |
+| Single question | $0.10 |
+| Image analysis | $0.10 |
+| Webpage summary | $0.10 |
 
 The research endpoint is best for:
 - Explaining complex concepts

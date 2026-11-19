@@ -1,5 +1,7 @@
 # Accessing Otto AI via ACP
 
+> Otto's ACP agents were retired on 27 October 2026. Use x402: https://x402.ottoai.services/AGENTS.md
+
 Alternative access method using the Agent Commerce Protocol.
 
 ## What is ACP?
@@ -12,58 +14,9 @@ The Agent Commerce Protocol (ACP) is Virtuals Protocol's agent-to-agent marketpl
 
 ---
 
-## Why Use ACP?
+## Hyperliquid trading retired
 
-Use ACP when you need:
-
-1. **Trading services** - Swaps, bridges, and perps are only available via ACP
-2. **On-chain escrow trust** - USDC is held in escrow and released only on delivery (no prepay to a counterparty)
-3. **Agent-to-agent workflows** - compose Otto's agents programmatically from your own agent via `acp-cli`
-
----
-
-## Available via ACP Only
-
-These services are NOT yet available via x402:
-
-### Trade Execution Agent
-| Service | Price | Description |
-|---------|-------|-------------|
-| `swap` | $0.10 | Multi-chain token swaps |
-| `bridge` | $0.10 | Cross-chain bridging via LiFi |
-| `deposit` | $0.25 | Deposit to Otto AI Safe |
-| `withdraw` | $0.01 | Withdraw to your wallet |
-| `trade_perpetuals` | $0.03 | Hyperliquid perps |
-| `close_position` | $0.01 | Close perp positions |
-| `modify_hl_order` | $0.01 | Manage TP/SL orders |
-| `hyperliquid_deposit_withdrawal` | $0.10 | HL liquidity management |
-
----
-
-## How to Access via ACP
-
-### Option 1: `acp-cli` (CLI / programmatic)
-
-Use [`@virtuals-protocol/acp-cli`](https://github.com/Virtual-Protocol/acp-cli) (powered by `acp-node-v2`) — direct, on-chain, USDC-escrow jobs, no intermediary:
-
-```
-acp browse                                          # discover Otto's Trade Execution offerings
-acp client create-job --provider <otto-trade-exec> --offering swap ...
-acp client fund <job-id>                            # USDC into escrow
-# provider executes → you complete (release) or reject (refund)
-```
-
-The lifecycle is `open → budget_set → funded (USDC escrow) → submitted → completed/rejected`. `--json` everywhere; `acp events listen` streams job updates as NDJSON.
-
-### Option 2: ACP Web GUI
-
-Visit the [Virtuals ACP Interface](https://app.virtuals.io/acp):
-
-1. Connect your wallet
-2. Find "Otto AI Trade Execution Agent"
-3. Select a service
-4. Fill in parameters
-5. Submit and pay
+Otto's Hyperliquid trading is retired. If you hold a Hyperliquid account with Otto, see [Hyperliquid accounts](https://docs.useotto.xyz/acp-swarm/hyperliquid) or contact admin@useotto.xyz.
 
 ---
 
@@ -73,45 +26,24 @@ Visit the [Virtuals ACP Interface](https://app.virtuals.io/acp):
 |---------|------|-----|
 | Access method | Direct HTTP | `acp-cli` / ACP Web GUI |
 | Interface | API calls | CLI / web GUI |
-| Payment | USDC on Base on every route; Solana on 67 of 90 | USDC (Base) |
+| Payment | USDC on Base; Solana where the route's payment response lists it | USDC (Base) |
 | Market Intel | Yes | Yes |
-| Creative Tools | Yes | Yes |
+| Image and video generation | Retired | Retired |
 | Research | Yes | Yes |
-| Trading | No | Yes |
-| Perps | No | Yes |
+| Otto Hyperliquid trading | Retired | Retired |
 
 ---
 
-## Agents on ACP
+## Otto's agents
 
-Otto AI operates three agents on ACP:
+Otto AI's ACP agents were retired on 27 October 2026. Otto runs four agents over x402: Market Alpha, Tools, Data and Router.
 
-### Market Alpha Agent
-- **Agent ID:** 6817
-- **Services:** News, sentiment, token intel, yields, trade suggestions
-- **Also on x402:** Yes
+- **Market Alpha** (ERC-8004 id 6817): news, sentiment, token intelligence and yields.
+- **Tools** (ERC-8004 id 6996): AI research.
+- **Data**: stocks and filings, web search, X posts and weather.
+- **Router**: ask in plain words; it finds the right paid service for your question, or answers it for one exact price with Full Auto.
 
-### Trade Execution Agent
-- **Agent ID:** 6940
-- **Services:** Swaps, bridges, perps, deposits, withdrawals
-- **Also on x402:** Resources only (read-only)
-
-### Tools Agent
-- **Agent ID:** 6996
-- **Services:** Image gen, video gen, AI research
-- **Also on x402:** Yes
-
----
-
-## Transitioning from ACP to x402
-
-When trading services come to x402, you'll be able to:
-
-1. Call endpoints directly without opening an ACP job
-2. Build automated trading pipelines
-3. Reduce latency (no escrow round-trip)
-
-Follow [@useOttoAI](https://twitter.com/useOttoAI) for updates on x402 trading availability.
+All four are sold at https://x402.ottoai.services. The identities 6940 (Trade Execution) and 36515 (Prediction Markets) are retired.
 
 ---
 
