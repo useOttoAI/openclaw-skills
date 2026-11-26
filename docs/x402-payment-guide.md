@@ -76,7 +76,7 @@ Content-Type: application/json
 }
 ```
 
-`meta` tells you how old the data is. `generatedAt` is when the response was built and is **not** a freshness claim about the data itself. `stalenessSec` is the age of our cached snapshot; `dataAsOf` is the vintage of the observations, as the upstream declared it. `degraded` is `true` when an older good version was served because a refresh failed.
+`meta` tells you how old the data is. `generatedAt` is when the response was built and is **not** a freshness claim about the data itself. `stalenessSec` is the age of our cached snapshot; `dataAsOf` is the vintage of the observations, as the upstream declared it. `degraded` is `true` when an older good version was served because a refresh failed, or when a source in `sourceHealth` failed.
 
 Both `stalenessSec` and `dataAsOf` use the same three-state encoding: a value means the real figure, `null` means we looked and there genuinely is no value, and an absent key means the endpoint has no such concept and makes no claim. A live pass-through endpoint omits `stalenessSec` because it holds no snapshot to age.
 

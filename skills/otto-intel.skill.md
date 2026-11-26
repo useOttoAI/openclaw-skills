@@ -75,7 +75,7 @@ Payment is handled automatically via the x402 protocol headers.
 **Parameters:**
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `token_symbol` | string | Yes | Token symbol to analyze |
+| `symbol` | string | Yes | Token symbol to analyze |
 
 **Returns:** AI analysis with metrics, news, Twitter sentiment, derivatives data (funding rates, open interest, liquidations), and one-click trade parameters.
 

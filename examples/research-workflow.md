@@ -100,7 +100,7 @@ async def deep_dive_token(symbol: str):
     # Get market data first
     alpha = await call_x402(
         "https://x402.ottoai.services/token-alpha",
-        {"token_symbol": symbol}
+        {"symbol": symbol}
     )
 
     # If it's a new protocol, research it

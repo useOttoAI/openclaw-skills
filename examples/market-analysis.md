@@ -87,7 +87,7 @@ async def daily_market_check():
     if "SOL" in news.content:
         sol_alpha = await call_x402(
             "https://x402.ottoai.services/token-alpha",
-            {"token_symbol": "SOL"}
+            {"symbol": "SOL"}
         )
 
     return compile_report(news, sol_alpha)
